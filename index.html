@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>stellar-wrappers — docs</title>
+  <meta name="description" content="Documentation for the stellar-wrappers organization: comparing tokenized wrappers of real-world assets on Stellar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    :root {
+      --paper: #f7f5ee;
+      --ink: #111111;
+      --acid: #e2ff32;
+      --hot: #ff5a5f;
+      --sky: #bfe3ff;
+      --amber: #ffd27a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "ui-monospace", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+    header {
+      border-bottom: 4px solid var(--ink);
+      background: var(--paper);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .nav {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+      padding: 1rem 0;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      border: 3px solid var(--ink); padding: 0.4rem 0.6rem;
+      background: var(--ink); color: var(--paper);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .brand .mark {
+      display: inline-block; width: 24px; height: 24px; background: var(--acid);
+      position: relative;
+    }
+    .brand .mark::before, .brand .mark::after {
+      content: ""; position: absolute; background: var(--ink);
+    }
+    .brand .mark::before { left: 4px; top: 4px; width: 6px; height: 16px; }
+    .brand .mark::after { right: 4px; top: 4px; width: 6px; height: 16px; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
+    .navlinks a {
+      border: 3px solid var(--ink); background: #fff; padding: 0.35rem 0.6rem;
+      font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em;
+      box-shadow: 3px 3px 0 var(--ink); text-decoration: none;
+    }
+    .navlinks a:hover { background: var(--acid); transform: translate(-1px,-1px); }
+    main { padding: 2.5rem 0 4rem; }
+    .hero { margin-bottom: 3rem; }
+    .kicker {
+      display: inline-block; border: 2px solid var(--ink); background: var(--ink);
+      color: var(--paper); padding: 0.25rem 0.5rem; font-size: 0.7rem;
+      font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem); line-height: 0.95; margin: 1rem 0 0.75rem;
+      font-weight: 900; letter-spacing: -0.02em;
+    }
+    .accent { background: var(--acid); padding: 0 0.25rem; }
+    .lead { max-width: 62ch; font-size: 1.05rem; font-weight: 500; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .btn {
+      border: 3px solid var(--ink); background: var(--ink); color: var(--paper);
+      padding: 0.6rem 1rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.08em; font-size: 0.8rem; text-decoration: none;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .btn.secondary { background: #fff; color: var(--ink); }
+    .btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink); }
+    section { margin: 3rem 0; }
+    h2 { font-size: 1.6rem; margin: 0 0 1rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
+    .grid { display: grid; gap: 1rem; }
+    .grid.cols3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card {
+      border: 3px solid var(--ink); background: #fff; padding: 1.1rem;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .card .tag {
+      display: inline-block; border: 2px solid var(--ink); padding: 0.15rem 0.4rem;
+      font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 0.6rem;
+    }
+    .card h3 { margin: 0.4rem 0 0.4rem; font-size: 1.1rem; }
+    .card p { margin: 0 0 0.8rem; font-size: 0.9rem; }
+    .card a.link {
+      display: inline-block; border: 2px solid var(--ink); background: var(--acid);
+      padding: 0.3rem 0.5rem; font-size: 0.75rem; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .card a.link:hover { background: var(--ink); color: var(--paper); }
+    .tone-acid { background: var(--acid); }
+    .tone-sky { background: var(--sky); }
+    .tone-amber { background: var(--amber); }
+    .tone-hot { background: var(--hot); color: #fff; }
+    .list { list-style: none; padding: 0; margin: 0; }
+    .list li {
+      border: 3px solid var(--ink); background: #fff; padding: 0.8rem 1rem;
+      margin-bottom: 0.6rem; box-shadow: 4px 4px 0 var(--ink);
+    }
+    .list li strong { display: block; margin-bottom: 0.25rem; }
+    .code {
+      background: var(--ink); color: var(--paper); padding: 1rem;
+      border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+      overflow-x: auto; font-size: 0.85rem;
+    }
+    .net-grid { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .net-grid div {
+      border: 3px solid var(--ink); background: #fff; padding: 0.7rem;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .net-grid div strong { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .net-grid div span { font-size: 0.85rem; word-break: break-all; }
+    footer {
+      border-top: 4px solid var(--ink); padding: 1.5rem 0; margin-top: 3rem;
+      font-size: 0.75rem; color: #555;
+    }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <span class="brand"><span class="mark"></span>stellar-wrappers</span>
+      <nav class="navlinks">
+        <a href="#repos">Repos</a>
+        <a href="#docs">Docs</a>
+        <a href="#web3">Web3</a>
+        <a href="https://github.com/abercrombie04" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">stellar-wrappers · org docs</span>
+      <h1>One asset.<br /><span class="accent">Many wrappers.</span><br />One spread.</h1>
+      <p class="lead">
+        A small org building tools to compare tokenized wrappers of the same real-world asset
+        on Stellar. Read every wrapper, filter what can't be compared, and measure the spread in
+        basis points — from CoinMarketCap data, enriched with Stellar asset identity and venue context.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/abercrombie04/wrapper-check" target="_blank" rel="noopener">Open wrapper-check →</a>
+        <a class="btn secondary" href="#docs">Read the docs</a>
+      </div>
+    </section>
+
+    <section id="repos">
+      <h2>Repositories</h2>
+      <div class="grid cols3">
+        <article class="card tone-acid">
+          <span class="tag">app</span>
+          <h3>wrapper-check</h3>
+          <p>Next.js app: dispersion board, asset detail, 90-day divergence chart, issuer pages, methodology, evidence, read-only JSON API. CMC as primary source; Stellar enrichment additive.</p>
+          <a class="link" href="https://github.com/abercrombie04/wrapper-check" target="_blank" rel="noopener">View repo →</a>
+        </article>
+        <article class="card tone-sky">
+          <span class="tag">library</span>
+          <h3>asset-identity</h3>
+          <p>Resolve a token to its Stellar (code, issuer) pair; fetch Horizon account metadata (home domain, auth/clawback flags); validate asset identifiers. Pure, server-side, redacted errors.</p>
+          <a class="link" href="https://github.com/abercrombie04/asset-identity" target="_blank" rel="noopener">View repo →</a>
+        </article>
+        <article class="card tone-amber">
+          <span class="tag">library</span>
+          <h3>venue-context</h3>
+          <p>Stellar DEX orderbook top-of-book for an asset pair. Context only — never a price input. Returns nulls on thin books instead of throwing.</p>
+          <a class="link" href="https://github.com/abercrombie04/venue-context" target="_blank" rel="noopener">View repo →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="docs">
+      <h2>Documentation</h2>
+      <ul class="list">
+        <li>
+          <strong>Getting started</strong>
+          Clone any repo, <code>pnpm install</code>, then <code>pnpm dev</code>. All repos target Node ≥ 22 and use pnpm 9.15.0. Run <code>pnpm lint && pnpm typecheck && pnpm test && pnpm build</code> before opening a PR.
+        </li>
+        <li>
+          <strong>Architecture (wrapper-check)</strong>
+          UI → services → domain/cmc/cache. <code>src/lib/domain</code> is pure: no fetch, no env, no <code>Date.now()</code>. Time and config are injected. Wire types stay in <code>src/lib/cmc</code> and <code>src/lib/stellar</code>.
+        </li>
+        <li>
+          <strong>Stellar asset identity</strong>
+          A Stellar asset is uniquely identified by (code, issuer). The same code is issued by many anchors — that's the "wrapper" phenomenon. <code>asset-identity</code> resolves and validates these pairs and fetches Horizon metadata.
+        </li>
+        <li>
+          <strong>Venue context (D10)</strong>
+          Stellar DEX prices are <em>context only</em>. They never become the reference price. The reference price stays volume-weighted over eligible wrappers from CoinMarketCap. This boundary is non-negotiable.
+        </li>
+        <li>
+          <strong>Language discipline</strong>
+          Use "dispersion" and "spread". Never "arbitrage", "premium", "discount", or "mispriced" — in code, docs, or UI copy.
+        </li>
+      </ul>
+    </section>
+
+    <section id="web3">
+      <h2>Web3 / Stellar</h2>
+      <div class="net-grid">
+        <div><strong>Network</strong><span>Stellar (mainnet)</span></div>
+        <div><strong>Horizon</strong><span>https://horizon.stellar.org</span></div>
+        <div><strong>Testnet Horizon</strong><span>https://horizon-testnet.stellar.org</span></div>
+        <div><strong>Explorer</strong><span>stellar.expert</span></div>
+        <div><strong>Wallet</strong><span>Freighter (browser extension)</span></div>
+        <div><strong>Asset identity</strong><span>(code, issuer) — G... account</span></div>
+      </div>
+      <p style="margin-top:1rem; max-width:62ch;">
+        These tools read Stellar data server-side or via public Horizon. The browser never holds secrets.
+        For local development, use the Stellar testnet and a testnet-funded account.
+      </p>
+      <div class="code">
+# Example: fetch an account's metadata via Horizon
+curl https://horizon.stellar.org/accounts/G...issuer...
+      </div>
+    </section>
+
+    <section>
+      <h2>Contributing</h2>
+      <p>
+        Issues are scoped to a single sprint. Complexity tags: Trivial (100 pts), Medium (150 pts),
+        High (200 pts). See each repo's <code>CONTRIBUTING.md</code> and the Drips Wave maintainer guide.
+        PRs must pass <code>pnpm lint && pnpm typecheck && pnpm test && pnpm build</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap row">
+      <span>stellar-wrappers · informational only · not financial advice</span>
+      <span>Built on CoinMarketCap API data + Stellar · #BuildwithCMC</span>
+    </div>
+  </footer>
+</body>
+</html>
+EOF
+echo "written"
