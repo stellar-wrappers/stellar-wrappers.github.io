@@ -2,7 +2,7 @@
 
 Documentation site for the `stellar-wrappers` organization, published via GitHub Pages.
 
-Live: https://abercrombie04.github.io/stellar-wrappers-docs/
+Live: https://stellar-wrappers.github.io/
 
 ## Local preview
 
